@@ -1,0 +1,29 @@
+# =============================================================
+# Chip Yatra - Pin Constraint File (PCF)
+# Session 9 (FPGA Emulation): iCEBreaker board pin mapping
+#
+# Board reference: iCEBreaker v1.0e (Lattice iCE40UP5K-SG48)
+# Adjust pin names if using a different revision or board
+# (e.g. UPDuino v3 - see comments).
+# =============================================================
+
+# 12 MHz onboard oscillator
+set_io CLK12MHZ 35
+
+# User button (SW1 on iCEBreaker, active-low with pull-up)
+set_io BTN_N 10
+
+# 7-segment "virtual display" - connect a 7-segment module
+# (segments a-g) to PMOD1A pins, OR substitute 7 individual LEDs
+# for a quick first test without extra hardware.
+set_io PMOD_SEG[0] 4   ;# segment a
+set_io PMOD_SEG[1] 2   ;# segment b
+set_io PMOD_SEG[2] 47  ;# segment c
+set_io PMOD_SEG[3] 45  ;# segment d
+set_io PMOD_SEG[4] 3   ;# segment e
+set_io PMOD_SEG[5] 48  ;# segment f
+set_io PMOD_SEG[6] 46  ;# segment g
+
+# Onboard LEDs
+set_io LED_BLINK 41   ;# green LED
+set_io LED_SLEEP 40   ;# red LED

@@ -1,0 +1,18 @@
+{
+  "//comment": "Chip Yatra - Session 9 (FPGA Emulation) - YoWASP build commands for VS Code in the browser (vscode.dev). Place this content inside .vscode/settings.json of your workspace.",
+
+  "yowaspToolchain.buildCommands": [
+    ["yosys", "-p",
+     "read_verilog doorbell_fpga_top.v ../01_rtl/doorbell_top.v ../01_rtl/debouncer.v ../01_rtl/edge_detector.v ../01_rtl/bcd_counter.v ../01_rtl/seg7_decoder.v ../01_rtl/blink_pulse.v ../01_rtl/sleep_fsm.v; synth_ice40 -top doorbell_fpga_top -json doorbell_fpga_top.json"],
+    ["nextpnr-ice40", "--up5k", "--package", "sg48",
+     "--json", "doorbell_fpga_top.json",
+     "--pcf", "icebreaker.pcf",
+     "--asc", "doorbell_fpga_top.asc"],
+    ["icepack", "doorbell_fpga_top.asc", "doorbell_fpga_top.bin"]
+  ],
+
+  "yowaspToolchain.bundles": [
+    "@yowasp/yosys",
+    "@yowasp/nextpnr-ice40"
+  ]
+}
