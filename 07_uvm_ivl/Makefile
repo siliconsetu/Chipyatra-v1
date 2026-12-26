@@ -66,9 +66,27 @@ cc_run:
 	@cd cc/decoder && ../obj/sim +DECODER > decoder.log && grep "DECODER inputs=16 errors=0$$" decoder.log
 	python3 cc_report.py cc/*/coverage.dat
 
+# SVA: same recorded pins, replayed in Verilator with assertions on
+sva: db.vvp
+	@$(MAKE) --no-print-directory sva_run VVP=db.vvp TOP=../01_rtl/doorbell_top.v VDEF=
+
+sva_lp: db_lp.vvp
+	@$(MAKE) --no-print-directory sva_run VVP=db_lp.vvp TOP=../01_rtl/doorbell_top_lowpower.v VDEF=-DLOWPOWER
+
+sva_run:
+	rm -rf sva && mkdir -p sva
+	$(filter-out --coverage-expr,$(VLT)) --assert $(VDEF) -Mdir sva/obj cc_replay.sv db_sva.sv $(TOP) $(RTL_SUB) $(CURDIR)/cc_main.cpp > sva/build.log 2>&1 || (tail -20 sva/build.log; false)
+	@set -e; for t in $(TESTS); do \
+	  mkdir -p sva/$$t; \
+	  vvp $(VVP) $(RUN)$${t}_test +STIM=sva/$$t.stim > /dev/null; \
+	  (cd sva/$$t && ../obj/sim +STIM=../$$t.stim > replay.log); \
+	  grep -q "REPLAY cycles=[1-9][0-9]* mismatches=0$$" sva/$$t/replay.log || { echo "$$t: replay differs"; exit 1; }; \
+	done
+	python3 sva_report.py sva/*/replay.log
+
 clean:
-	rm -rf cc code_coverage_report.txt
+	rm -rf cc sva code_coverage_report.txt sva_report.txt
 	rm -f *.vvp *.log *.vcd *.cov coverage_report.txt
 
 FORCE:
-.PHONY: codecov codecov_lp cc_run coverage coverage_lp directed random test lowpower regress regress_lp summary clean FORCE
+.PHONY: sva sva_lp sva_run codecov codecov_lp cc_run coverage coverage_lp directed random test lowpower regress regress_lp summary clean FORCE

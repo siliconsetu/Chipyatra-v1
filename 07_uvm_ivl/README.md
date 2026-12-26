@@ -79,6 +79,13 @@ states and transitions are cover points in cc_replay.sv.
 The seg7 "default" case cannot be reached through
 the doorbell, so a small decoder test (+DECODER) covers it.
 
+## Assertions
+
+    make sva        # SVA on doorbell_top, results in sva_report.txt
+    make sva_lp     # low-power top; wake-up press assertions fail
+
+The plan is in ASSERTION_PLAN.md, the assertions in db_sva.sv.
+
 Waveforms: doorbell.vcd (open with gtkwave).
 
 Files: db_if.sv (interface), db_pkg.sv (item, sequences, driver, monitor,
