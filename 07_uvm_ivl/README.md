@@ -42,6 +42,41 @@ Timings are scaled down for simulation.
 | stuck_button | button jams for a long time, then works again |
 | power_cut | power fails and returns, count restarts from 0 |
 
+## Functional coverage
+
+    make coverage       # all tests on doorbell_top, then coverage_report.txt
+    make coverage_lp    # same on doorbell_top_lowpower
+
+Icarus has no covergroup, so db_coverage (in db_pkg.sv) counts the bins itself.
+
+| Spec item | Covered by |
+|---|---|
+| FR1 to FR7, reset | bins in coverage_report.txt |
+| NFR1 clock gating | not here (internal signal); tb_doorbell_top_lowpower.v checks it |
+| NFR2 area, NFR3 frequency | synthesis and timing, not simulation |
+| NFR4 scan chain | not tested; the RTL has no scan ports |
+| NFR5 heat | not a simulation item |
+
+Cross coverage (X_ groups): digit by press type, awake press and reset at every
+digit, glitch width by sleep state, press type by sleep state.
+
+Limits: only the small simulation parameters are run (DEBOUNCE_BITS=3,
+BLINK_BITS=3, IDLE_BITS=6). The expected timeout includes the design's pipeline
+delay. The button changes on the falling clock edge only. This is functional
+coverage, not code coverage.
+
+## Code coverage
+
+    sudo apt install -y verilator
+    make codecov        # doorbell_top, report in code_coverage_report.txt
+    make codecov_lp     # doorbell_top_lowpower
+
+Icarus has no built-in code coverage, so each UVM test records the pins
+(+STIM) and cc_replay.sv replays them on the RTL in Verilator, checking that
+the outputs match cycle by cycle. Line, branch and toggle are measured; FSM and
+condition coverage are not. The seg7 "default" case cannot be reached through
+the doorbell, so a small decoder test (+DECODER) covers it.
+
 Waveforms: doorbell.vcd (open with gtkwave).
 
 Files: db_if.sv (interface), db_pkg.sv (item, sequences, driver, monitor,

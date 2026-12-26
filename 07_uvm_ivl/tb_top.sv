@@ -27,6 +27,15 @@ module tb_top;
     $dumpvars(0, tb_top);
   end
 
+  // +STIM=<file>: record pins every cycle, for the code coverage replay
+  int stim_fd = 0;
+  string stim_file;
+  initial if ($value$plusargs("STIM=%s", stim_file)) stim_fd = $fopen(stim_file, "w");
+  always @(posedge clk)
+    if (stim_fd != 0)
+      $fdisplay(stim_fd, "%b %b %b %b %b", vif.rst_n, vif.btn_in,
+                vif.seg_out, vif.led_blink, vif.sleep_led);
+
   initial begin
     uvm_config_db #(virtual db_if)::set(null, "uvm_test_top.*", "vif", vif);
     run_test("db_directed_test");
