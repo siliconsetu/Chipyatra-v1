@@ -169,3 +169,14 @@ doorbell_top_lowpower  (Session 6 variant)
   "bring-up checklist" - re-run each test against the physical chip's
   observed behavior and compare
 
+  ## UVM testbench (07_uvm_ivl)
+
+UVM verification of the doorbell using IVL_UVM on Icarus Verilog
+(development build). See [07_uvm_ivl/README.md](07_uvm_ivl/README.md).
+
+```bash
+cd 07_uvm_ivl
+make regress       # all tests on doorbell_top
+make regress_lp    # low-power top; some failures are expected (wake-up press bug)
+```
+
