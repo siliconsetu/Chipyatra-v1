@@ -43,7 +43,9 @@ coverage_lp: regress_lp
 	python3 cov_report.py lowpower_*.cov
 
 RTL_SUB = $(addprefix ../01_rtl/,debouncer.v edge_detector.v bcd_counter.v seg7_decoder.v blink_pulse.v sleep_fsm.v)
-VLT = verilator --cc --exe --build --timing --coverage-line --coverage-toggle -Wno-fatal --top-module cc_replay -o sim
+# condition (expression) coverage needs Verilator 5.034 or later
+VEXPR := $(shell verilator --coverage-expr --version >/dev/null 2>&1 && echo --coverage-expr)
+VLT = verilator --cc --exe --build --timing --coverage-line --coverage-toggle --coverage-user $(VEXPR) -Wno-fatal --top-module cc_replay -o sim
 
 # Code coverage: record pins in each UVM test, replay on the RTL in Verilator
 codecov: db.vvp

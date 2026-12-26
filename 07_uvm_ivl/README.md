@@ -73,8 +73,10 @@ coverage, not code coverage.
 
 Icarus has no built-in code coverage, so each UVM test records the pins
 (+STIM) and cc_replay.sv replays them on the RTL in Verilator, checking that
-the outputs match cycle by cycle. Line, branch and toggle are measured; FSM and
-condition coverage are not. The seg7 "default" case cannot be reached through
+the outputs match cycle by cycle. Line, branch and toggle are measured, plus
+condition (expression) coverage with Verilator 5.034 or later. The sleep FSM's
+states and transitions are cover points in cc_replay.sv.
+The seg7 "default" case cannot be reached through
 the doorbell, so a small decoder test (+DECODER) covers it.
 
 Waveforms: doorbell.vcd (open with gtkwave).
