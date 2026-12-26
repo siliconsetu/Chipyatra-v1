@@ -19,6 +19,17 @@ environment has available.
 | 06_low_power/ | 6 | Clock gating deep-dive, ICG cell, wake-latency discussion, `run_vcs_lowpower.sh` |
 | verdi/ | 5, 6 | `verdi_wave.do` (generic waveform bring-up) and `verdi_lowpower.do` (clock-gating signal grouping) |
 | docs/ | 2 | Formal specification document (spec.md) |
+## UVM testbench (07_uvm_ivl)
+
+UVM verification of the doorbell using IVL_UVM on Icarus Verilog
+(development build). See [07_uvm_ivl/README.md](07_uvm_ivl/README.md).
+
+```bash
+cd 07_uvm_ivl
+make regress       # all tests on doorbell_top
+make regress_lp    # low-power top; some failures are expected (wake-up press bug)
+```
+
 
 ## Quick Start: Run Everything in Simulation (Session 5)
 
@@ -169,14 +180,4 @@ doorbell_top_lowpower  (Session 6 variant)
   "bring-up checklist" - re-run each test against the physical chip's
   observed behavior and compare
 
-  ## UVM testbench (07_uvm_ivl)
-
-UVM verification of the doorbell using IVL_UVM on Icarus Verilog
-(development build). See [07_uvm_ivl/README.md](07_uvm_ivl/README.md).
-
-```bash
-cd 07_uvm_ivl
-make regress       # all tests on doorbell_top
-make regress_lp    # low-power top; some failures are expected (wake-up press bug)
-```
-
+  
