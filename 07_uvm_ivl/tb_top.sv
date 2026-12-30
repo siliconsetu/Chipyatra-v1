@@ -39,6 +39,5 @@ module tb_top;
   initial begin
     uvm_config_db #(virtual db_if)::set(null, "uvm_test_top.*", "vif", vif);
     run_test("db_directed_test");
-    $finish;
   end
 endmodule : tb_top
